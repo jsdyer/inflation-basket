@@ -3,11 +3,21 @@ import csv, json, math, re
 from datetime import datetime, timezone
 from pathlib import Path
 from source import ROOT, rows
-REGIONS=('Canada','British Columbia','Nova Scotia','Alberta','Saskatchewan','Manitoba','Ontario','Quebec','New Brunswick','Prince Edward Island','Newfoundland and Labrador')
+from cpi_coverage import ALL_ITEMS
+REGIONS = tuple(ALL_ITEMS)
 SOURCE='https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401'
 def add_observation(series,row):
     region=row.get('GEO');date=row.get('REF_DATE','')
-    if region not in series or row.get('Products and product groups')!='All-items':return
+    if row.get('Products and product groups') != 'All-items':
+        return
+    if region not in series:
+        if row.get('VALUE'):
+            raise ValueError(f'Review new all-items geography {region}')
+        return
+    if 'COORDINATE' in row:
+        _, vector, coordinate = ALL_ITEMS[region]
+        if (row['VECTOR'], row['COORDINATE']) != (vector, coordinate):
+            raise ValueError(f'Unexpected all-items definition for {region}')
     if not re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])',date):raise ValueError('Invalid monthly date')
     if row.get('UOM')!='2002=100' or row.get('SCALAR_FACTOR')!='units':raise ValueError('Unexpected all-items CPI unit')
     if not row.get('VALUE'):return
@@ -33,7 +43,12 @@ def build_history(series):
 def validate_history(data):
     if set(data['regions'])!=set(REGIONS):raise ValueError('A geography lacks complete annual history')
     if data['coverage']['Canada']['first_month']!='1914-01' or len(data['annual']['Canada'])<100:raise ValueError('Canadian historical series is truncated')
-    if any(len(data['annual'][g])<40 for g in REGIONS):raise ValueError('Provincial history is truncated')
+    latest = data['latest_month']['Canada']['date']
+    for region, (first, vector, _) in ALL_ITEMS.items():
+        entry = data['latest_month'][region]
+        if (data['coverage'][region]['first_month'] != first or entry['date'] != latest
+                or entry['vector'] != vector or len(data['annual'][region]) < 20):
+            raise ValueError(f'Incomplete or changed all-items series for {region}')
 def publish_history(data):
     validate_history(data)
     data['checked_at']=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')

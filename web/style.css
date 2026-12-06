@@ -10,3 +10,30 @@ h1 { overflow-wrap: anywhere; }
 #rent-controls[hidden], #rent-results[hidden] { display: none; }
 #rent-status:empty { display: none; }
 .heading [data-coolcode-commitments] { font-size: .88rem; }
+
+:root{--ink:#172f48;--muted:#43556c;--accent:#056760;--second:#a94812;--wash:#e1f2ee;--rule:#a5b7bd;--paper:#f2f5f6;--card:white}
+header{background:#163453;color:white;border-bottom:5px solid #ffcf65}
+header a,header .fine{color:#b7f4e9}
+.heading .eyebrow{display:flex;align-items:center;gap:.55rem;margin-top:0;color:#ffcf65;font-weight:700}
+#rental-inflation{border-top:5px solid var(--accent);scroll-margin-top:1rem}
+.rent-places,.rent-period,.rent-examples{margin:1rem 0}
+#rent-controls button{color:#154563;background:#f5fafb;border-color:#839ca8}
+#rent-controls button:hover,#rent-rank button:hover{background:#e0f3ee}
+#rent-results .kpi+article{background:#fff2df}
+#rent-results .kpi{overflow-wrap:anywhere}
+#rent-visual details,#rental-inflation>details{margin-top:1rem}
+#rent-status:not(:empty){padding:.75rem;background:#fff1cd;border-left:4px solid #b55619}
+#rent-rank{padding:0;list-style:none}
+#rent-rank button{display:grid;grid-template-columns:minmax(0,1fr) 1fr auto;align-items:center;gap:.8rem;width:100%;margin:.3rem 0;text-align:left;color:var(--ink);background:white;border:1px solid var(--rule);overflow-wrap:anywhere}
+#rent-rank button[aria-pressed=true]{outline:2px solid var(--second)}
+#rent-rank button:focus-visible{outline:3px solid #1248bd}
+#rent-rank .bar{height:.85rem;background:var(--accent)}
+#rent-rank .decrease{background:var(--second)}
+#rent-rank strong{min-width:6rem;text-align:right;font-variant-numeric:tabular-nums}
+#rent-rank button:disabled{opacity:.8}
+#rent-share{font-weight:bold}
+@media(max-width:560px){
+ #rent-rank button{grid-template-columns:minmax(0,1fr) auto}
+ #rent-rank .bar{grid-row:2;grid-column:1/-1}
+ .weights label{overflow-wrap:anywhere}
+}

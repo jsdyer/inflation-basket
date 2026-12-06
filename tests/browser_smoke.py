@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import re
 import shutil
 import json
 import tempfile
@@ -45,6 +46,32 @@ def main():
                 assert page.locator("#dollar-export").is_disabled()
                 page.locator("#dollar-amount").fill("4000000")
                 with page.expect_download():page.click("#dollar-export")
+                page.select_option("#dollar-geo", "Iqaluit, Nunavut")
+                expect(page.locator("#dollar-from option").first).to_have_value("2003")
+                expect(page.locator("#dollar-result")).not_to_have_text("—")
+                page.select_option("#geo", "Whitehorse, Yukon")
+                expect(page.locator("#weightnote")).to_contain_text("Whitehorse")
+                expect(page.locator("#rent-a")).to_have_value("v41691051")
+                page.click('[data-pair="v41692932,v41692890"]')
+                expect(page.locator("#rent-results h3").first).to_contain_text("Vancouver")
+                expect(page.locator("#rent-results h3").last).to_contain_text("Toronto")
+                page.click('[data-years="5"]')
+                assert page.locator("#rent-chart path").count() == 2
+                assert page.locator("#rent-table tbody tr").count() == 61
+                with page.expect_download():
+                    page.click("#rent-download")
+                page.click("#rent-rank-title")
+                page.locator("#rent-rank button").filter(has_text="Calgary").click()
+                expect(page.locator("#rent-b")).to_have_value("v41692926")
+                page.goto(page.locator("#rent-share").get_attribute("href"))
+                expect(page.locator("#rent-b")).to_have_value("v41692926")
+                page.click("#rent-common")
+                expect(page.locator("#rent-from")).to_have_value("1971-01")
+                page.click('[data-pair="v41692497,v41691052"]')
+                expect(page.locator("#rent-rank-title")).to_contain_text("Rent across")
+                expect(page.locator("#rent-results a").first).to_have_attribute("href", re.compile(".*1D26%2C2D81.*"))
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?rentA=v41692860&rentB=v41691548#rental-inflation")
+                expect(page.locator("#rent-status")).to_contain_text("measures differ")
                 # Published January 2015 to January 2020 values for each distinct rental measure.
                 page.locator("#rent-to").fill("2020-01")
                 rental = page.locator("#rent-results .big")

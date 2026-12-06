@@ -1,7 +1,7 @@
 {
   "id": "inflation-basket",
   "title": "Inflation Basket",
-  "description": "Convert historical Canadian dollars, compare a spending basket with provincial inflation, or look up rental inflation in Halifax and Nova Scotia.",
+  "description": "Compare rental inflation across Canada, convert historical dollars by province or city, and see how your spending mix changes your inflation rate.",
   "category": "money",
   "tags": [
     "inflation",
@@ -12,7 +12,15 @@
     "purchasing power",
     "rent",
     "Halifax",
-    "Nova Scotia"
+    "Nova Scotia",
+    "rental inflation",
+    "rent index",
+    "Vancouver",
+    "Toronto",
+    "Montréal",
+    "Whitehorse",
+    "Yellowknife",
+    "Iqaluit"
   ],
   "icon": "shopping-basket",
   "url": "/inflation-basket/",
@@ -21,7 +29,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Statistics Canada supplies monthly all-items and rental CPI, eight spending categories and published basket weights.",
+    "detail": "Statistics Canada supplies monthly CPI for 30 places, rental indexes for 27 places and eight-category basket weights for 13 places.",
     "cadence": "Monthly",
     "probes": [
       {

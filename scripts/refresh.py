@@ -3,7 +3,7 @@ from source import rows, publish
 from rent import SERIES as RENT_SERIES, collect as collect_rent, validate as validate_rent
 from history import add_observation,build_history,validate_history,publish_history
 
-REGIONS = ('Canada','British Columbia','Nova Scotia','Alberta','Saskatchewan','Manitoba','Ontario','Quebec','New Brunswick','Prince Edward Island','Newfoundland and Labrador')
+from cpi_coverage import BASKETS as REGIONS, ALL_ITEMS
 CATEGORIES = ('Food','Shelter','Household operations, furnishings and equipment','Clothing and footwear','Transportation','Health and personal care','Recreation, education and reading','Alcoholic beverages, tobacco products and recreational cannabis','All-items')
 def read_table(code):
     stream=rows(code); head=next(stream)
@@ -13,7 +13,7 @@ def main():
     series={g:{} for g in REGIONS}
     rent={vector:{} for vector in RENT_SERIES}
     count=0
-    historical={g:{} for g in REGIONS}
+    historical={g:{} for g in ALL_ITEMS}
     for r in read_table('18100004'):
         add_observation(historical,r)
         collect_rent(rent,r)
@@ -39,7 +39,7 @@ def main():
     if not all(series[g].get(months[-1]) and None not in series[g][months[-1]] for g in REGIONS):raise ValueError('Incomplete final month')
     validate_rent(rent, months[-1])
     dollars=build_history(historical);validate_history(dollars)
-    publish({'regions':REGIONS,'categories':CATEGORIES,'months':months,'series':series,'weights':current,'rent':rent},
-            dict(start=months[0],end=months[-1],count=count))
+    publish({'regions':REGIONS,'categories':CATEGORIES,'months':months,'series':series,'weights':current,'rent':rent,'rentSeries':RENT_SERIES},
+            dict(start=months[0],end=months[-1],count=count,basket_places=len(REGIONS),rental_series=len(rent),dollar_places=len(historical)))
     publish_history(dollars)
 if __name__=='__main__': main()

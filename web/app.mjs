@@ -32,8 +32,8 @@ function update(){
 }
 async function start(){
   let status;[data,status]=await edition();
-  el('status').textContent=status.count.toLocaleString('en-CA')+' published index observations · '+status.start+' to '+status.end+' · Retrieved '+status.retrieved;
-  choices('geo',data.regions,'British Columbia');choices('from',data.months,data.months.at(-13));choices('to',data.months,data.months.at(-1));
+  el('status').textContent=status.count.toLocaleString('en-CA')+' spending basket observations · '+status.start+' to '+status.end+' · Retrieved '+status.retrieved;
+  choices('geo',data.regions,'Canada');choices('from',data.months,data.months.at(-13));choices('to',data.months,data.months.at(-1));
   data.categories.slice(0,8).forEach((c,i)=>{
     const label=node('label',c),input=node('input');input.id='weight-'+i;input.type='number';input.min=0;input.step='any';input.inputMode='decimal';label.append(input);el('weights').append(label);
   });
@@ -44,6 +44,6 @@ async function start(){
   el('from').onchange=el('to').onchange=update;
   el('download').onclick=()=>exportCsv(heads,rows,'inflation-basket-'+el('geo').value+'-'+el('to').value);
   el('content').hidden=false;preset();
-  startRent(data.rent);
+  startRent(data.rent,data.rentSeries);
 }
 start().catch(fail);

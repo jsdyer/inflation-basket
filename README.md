@@ -3,10 +3,10 @@
 [Open Inflation Basket](https://coolcode.ca/inflation-basket/)
 
 <!-- coolcode:guide -->
-Convert a historical Canadian dollar amount using all-items CPI, with complete annual averages from 1914 for Canada and separately labelled latest-month comparisons. The original spending-basket calculator still compares eight major categories from 2002 onward and shows their contributions. Compare two months of rental inflation in Halifax and Nova Scotia, with both endpoint indexes and direct links to the matching official series. Personal amounts stay local.
+Compare rental inflation in 27 places, chart two series, rank places over the same months and download the data. Convert historical dollars using all-items CPI in 30 places, with complete Canadian annual averages from 1914. See how eight spending categories contribute to a personal inflation estimate in Canada, every province, Whitehorse or Yellowknife. Personal amounts stay in your browser.
 <!-- /coolcode:guide -->
 
-Choose Canada or one of its ten provinces and two months from January 2002 onward. The calculator opens with the latest published reference-period basket weights for that geography. Enter your own monthly spending or percentages to customize the eight major components. The published preset bears its basket year and can be applied to historical periods as a hypothetical fixed spending mix. The equal-weight control assigns the same share to every category. Changing region keeps custom inputs. No personal spending is saved or sent to a server.
+Choose Canada, a province, Whitehorse or Yellowknife and two months from January 2002 onward. The calculator opens with the latest published reference-period basket weights for that geography. Enter your own monthly spending or percentages to customize the eight major components. The published preset bears its basket year and can be applied to historical periods as a hypothetical fixed spending mix. The equal-weight control assigns the same share to every category. Changing region keeps custom inputs. No personal spending is saved or sent to a server.
 
 The custom index starts at 100. For each subsequent month it sums the eight ratios of current price index to starting price index, weighted by their normalized starting shares. Contributions are percentage points of price change. The all-items benchmark is independently rebased using the published official all-items series, which links changing baskets over time. Percentages use unrounded inputs. A missing component with positive weight makes the affected custom result unavailable. Entering zero for a category excludes it. Both series are unadjusted for seasonality.
 
@@ -15,23 +15,27 @@ The custom index starts at 100. For each subsequent month it sums the eight rati
 
 ## Historical-dollar calculator
 
-The separate historical-dollar panel uses all-items CPI before the eight-component basket's 2002 starting point. Canadian complete-year history begins in **1914**. Provincial histories begin where their actual source series allows. Choose a source year, another complete year or the latest published month, and any non-negative amount up to 10¹⁵ CAD.
+The separate historical-dollar panel uses all-items CPI before the eight-component basket's 2002 starting point. Canadian complete-year history begins in **1914**. The calculator also includes all ten provinces and 19 urban areas, including the three territorial capitals. Each history starts with its first complete year. A city index covers that area only. Choose a source year, another complete year or the latest published month, and any non-negative amount up to 10¹⁵ CAD.
 
 Equivalent amount = original amount × target CPI ÷ source CPI. Each annual index is the arithmetic mean of **all twelve published monthly indexes**, retained at calculation precision. These derived means can differ slightly from rounded annual indexes published in another table. A missing month excludes that year; the current incomplete year is never treated as a complete annual average. The latest-month option states its exact YYYY-MM and uses that one monthly index. It does not claim to be today's price.
 
 The JSON export records both endpoint indexes, period meanings, geography, source and check date. This is consumer purchasing-power context, not investment performance, a company valuation adjustment or a city-to-city cost comparison. No amount is uploaded or automatically saved.
 
-## Halifax and Nova Scotia rental inflation
+## Compare rental inflation across Canada
 
-[Compare rental costs since January 2015](https://coolcode.ca/inflation-basket/#rental-inflation). Choose any two available months. The city’s **Rented accommodation** index includes tenant expenses beyond rent, and the provincial **Rent** series measures rent alone. The percentage change for each series is 100 × (ending index ÷ starting index − 1). An index measures price change over time. Asking rent and average rent in dollars require different sources.
+[Compare two places](https://coolcode.ca/inflation-basket/#rental-inflation). Canada and all ten provinces have both **Rent** and **Rented accommodation** indexes. The latter includes other tenant costs and covers another 16 urban areas. The table has neither rental series for the three territorial capitals. The calculator leaves those places out of rental comparisons.
 
-Table 18-10-0004-01 publishes Halifax (v41692860) from January 1971 and Nova Scotia (v41691548) from September 1978. Each result links to its exact geography, category and selected period in that table. A missing endpoint is marked unavailable. The example uses January 2015 through the latest published month and is included in the built HTML. The regular monthly download also refreshes the rental series, with checks for geography, category, units, duplicate observations and coverage.
+Start with Canada and Vancouver or choose any two of the 38 series. The chart sets both starting indexes to 100. Percentage change equals 100 × (ending index ÷ starting index − 1). A missing endpoint leaves that change unavailable. These figures tell you how quickly prices changed. You need a different source for asking rents or average dollar amounts.
 
-### Expand or customize
+The ranking uses the first selection's measure throughout. Pick a row to compare it with the first selection. Download monthly indexes as CSV or share a link containing only the series identifiers and months. Each result links to the corresponding Statistics Canada selection.
 
-The original basket remains in `web/app.mjs`; the historical panel is `web/dollars.mjs`. `scripts/history.py` defines the exact geography names and validates dates, units, positive indexes and complete years. To add coverage, use an actual geography in table 18-10-0004-01, update the documented coverage and validation, then refresh and review it. Do not label a city series as a territory.
+[Halifax and Nova Scotia on the same measure](https://coolcode.ca/inflation-basket/?rentA=v41692860&rentB=v41691547#rental-inflation) uses rented accommodation for both. The [original Halifax example](https://coolcode.ca/inflation-basket/?rentA=v41692860&rentB=v41691548#rental-inflation) pairs the broader city measure with provincial rent alone. The calculator flags mixed measures and omits the percentage-point comparison.
 
-Regular `scripts/refresh.py` updates both the basket and historical-dollar JSON from the same monthly CPI download, then publishes only after validation. To rebuild only the historical snapshot, run `python3 scripts/history.py`; `--source-dir DIRECTORY` accepts a previously downloaded official ZIP named `18100004` for reproducible source-layout testing. The committed `web/data/dollars.json` makes the new panel available immediately on an offline build. No extra schedule, key or Worker handler is needed.
+### Maintaining coverage
+
+`scripts/cpi_coverage.py` lists the reviewed places, series and start dates. Check both official tables before extending the lists. Confirm the exact geography, product, units, vector and coordinate. Keep city names explicit. Review the coverage tests, page and catalogue descriptions with any change.
+
+`scripts/refresh.py` refreshes all three calculators from the same monthly CPI download and the basket weights table. Validation checks coverage, duplicate observations and the latest month before publication. The count in `web/data/status.json` refers to the spending basket observations. For local replay, pass `--source-dir DIRECTORY` containing the official ZIPs named `18100004` and `18100007`. Publish fresh downloads so the retrieval date reflects the source check.
 
 ## Refresh and development
 
@@ -49,4 +53,4 @@ The schedule guard remains a mitigation, not a scheduling guarantee: scheduled r
 
 ## Ready-to-use example
 
-[What Was $100 in 1970 Worth in Canada?](https://coolcode.ca/inflation-basket/1970-dollars.html) opens this scenario in the same tool. Compare a $100 purchase in 1970 with the latest published Canadian CPI. The result uses the 1970 annual average and labels the month used at the other end. Change the amount, years or province to check another purchase.
+[What Was $100 in 1970 Worth in Canada?](https://coolcode.ca/inflation-basket/1970-dollars.html) opens this scenario in the same tool. Compare a $100 purchase in 1970 with the latest published Canadian CPI. The result uses the 1970 annual average and labels the month used at the other end. Change the amount, years or place to check another purchase.

@@ -46,14 +46,24 @@ function svg(tag,attrs,text){
   Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
   if(text!==undefined)e.textContent=text;return e;
 }
-export function chart(dates,series,labels){
-  const plot=svg('svg',{viewBox:'0 0 760 210',role:'img','aria-label':labels.join(' and ')+' over time. The values are available in the history table.'});
+const resize=typeof ResizeObserver==='undefined' ? {observe(){}} : new ResizeObserver(entries=>{
+  for(const {target} of entries){
+    if(target.querySelector('svg') && target.plotWidth!==Math.max(280,Math.min(760,target.clientWidth)))target.redraw();
+  }
+});
+export function chart(dates,series,labels,prefix=''){
+  const container=el(prefix+'chart');
+  const width=Math.max(280,Math.min(760,container.clientWidth)),right=width-18;
+  container.redraw=()=>chart(dates,series,labels,prefix);
+  container.plotWidth=width;
+  resize.observe(container);
+  const plot=svg('svg',{viewBox:'0 0 '+width+' 210',role:'img','aria-label':labels.join(' and ')+' over time. The values are available in the history table.'});
   const values=series.flat().filter(v=>Number.isFinite(v));
-  if(!values.length){el('chart').replaceChildren(node('p','No comparable values in this window.'));return;}
+  if(!values.length){el(prefix+'chart').replaceChildren(node('p','No comparable values in this window.'));return;}
   const min=Math.floor(Math.min(...values)),max=Math.max(min+1,Math.ceil(Math.max(...values)));
-  const x=i=>70+672*i/Math.max(1,dates.length-1),y=v=>165-149*(v-min)/(max-min);
+  const x=i=>70+(right-70)*i/Math.max(1,dates.length-1),y=v=>165-149*(v-min)/(max-min);
   for(const v of [min,(min+max)/2,max]){
-    plot.append(svg('line',{x1:70,x2:742,y1:y(v),y2:y(v),stroke:'#d4d9d1'}),svg('text',{x:62,y:y(v)+4,'text-anchor':'end',fill:'#36483d','font-size':14},Intl.NumberFormat('en-CA',{maximumFractionDigits:1,notation:'compact'}).format(v)));
+    plot.append(svg('line',{x1:70,x2:right,y1:y(v),y2:y(v),stroke:'#d4d9d1'}),svg('text',{x:62,y:y(v)+4,'text-anchor':'end',fill:'#36483d','font-size':14},Intl.NumberFormat('en-CA',{maximumFractionDigits:1,notation:'compact'}).format(v)));
   }
   series.forEach((vals,k)=>{
     let path='',live=false;const stroke=k?'var(--second)':'var(--accent)';
@@ -64,8 +74,8 @@ export function chart(dates,series,labels){
     });
     plot.append(svg('path',{d:path,fill:'none',stroke,'stroke-width':2.4,'stroke-dasharray':k?'6 3':'none'}));
   });
-  plot.append(svg('text',{x:70,y:196},dates[0]),svg('text',{x:742,y:196,'text-anchor':'end'},dates.at(-1)));
-  el('legend').replaceChildren(...labels.map(s=>node('span',s)));el('chart').replaceChildren(plot);
+  plot.append(svg('text',{x:70,y:196},dates[0]),svg('text',{x:right,y:196,'text-anchor':'end'},dates.at(-1)));
+  el(prefix+'legend').replaceChildren(...labels.map(s=>node('span',s)));el(prefix+'chart').replaceChildren(plot);
 }
 export const pretty=(v,unit='')=> v==null?'Unavailable':new Intl.NumberFormat('en-CA',{maximumFractionDigits:2}).format(v)+(unit==='%'?'%':unit?' '+unit:'');
 export function fail(){el('status').textContent='The published snapshot could not be read. Reload or open the source linked below.';el('content').hidden=true;}

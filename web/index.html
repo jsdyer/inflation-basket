@@ -1,26 +1,49 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canadian Inflation Calculator · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script type="module" src="./dollars.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
-</head><body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to comparison</a><header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Code and guide ↗</a></nav><div class="heading"><p class="eyebrow">{{TITLE}}</p><h1>Canadian Inflation Calculator</h1><p class="fine" data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p><p class="task-links" data-task-links><a href="#dollar-amount">Convert a historical amount</a><a href="#rental-inflation">Compare Halifax and Nova Scotia rental inflation</a><a href="./1970-dollars.html">What Was $100 in 1970 Worth in Canada?</a></p><p>{{DESCRIPTION}}</p></div></header><main id="main"><section id="historical-dollars"><h2>What was a dollar worth?</h2><p>Translate an old amount into another year's purchasing-power equivalent using all-items CPI. Full-year comparisons use all twelve published monthly observations. The latest-month option is explicitly monthly, never a partial-year average.</p><p id="dollar-status" class="fine" role="status">Loading historical all-items CPI…</p><div id="dollar-controls"><div class="fields"><label>Amount (CAD)<input id="dollar-amount" type="number" min="0" max="1000000000000000" step="any" value="100"></label><label>Geography<select id="dollar-geo"></select></label><label>From year<select id="dollar-from"></select></label><label>To year / latest month<select id="dollar-to"></select></label></div><p id="dollar-result" class="big" aria-live="polite">—</p><p id="dollar-explanation"></p><p id="dollar-indexes" class="fine"></p><button id="dollar-export" disabled>Export dollar comparison</button></div><p class="fine">This measures average consumer price change, not investment growth, company valuations, current replacement prices or your personal cost of living. Amounts stay in this browser.</p></section>
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canadian Inflation Calculator and Rental CPI by City · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="icon" href="./basket.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script type="module" src="./dollars.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head><body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to comparison</a><header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Code and guide ↗</a></nav><div class="heading"><p class="eyebrow"><img src="./basket.svg" width="42" height="42" alt=""> {{TITLE}}</p><h1>Canadian Inflation Calculator</h1><p class="fine" data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p><p class="task-links" data-task-links><a href="#dollar-amount">Convert a historical amount</a><a href="#rental-inflation">Compare rental inflation</a><a href="#spending">Build a spending basket</a><a href="./1970-dollars.html">What Was $100 in 1970 Worth in Canada?</a></p><p>{{DESCRIPTION}}</p></div></header><main id="main"><section id="historical-dollars"><h2>What was a dollar worth?</h2><p>Choose Canada, a province or a city, including Whitehorse, Yellowknife and Iqaluit. Each full year averages all twelve monthly CPI readings. The latest month uses just that month. City figures cover the named area only.</p><p id="dollar-status" class="fine" role="status">Loading historical all-items CPI…</p><div id="dollar-controls"><div class="fields"><label>Amount (CAD)<input id="dollar-amount" type="number" min="0" max="1000000000000000" step="any" value="100"></label><label>Geography<select id="dollar-geo"></select></label><label>From year<select id="dollar-from"></select></label><label>To year / latest month<select id="dollar-to"></select></label></div><p id="dollar-result" class="big" aria-live="polite">—</p><p id="dollar-explanation"></p><p id="dollar-indexes" class="fine"></p><button id="dollar-export" disabled>Export dollar comparison</button></div><p class="fine">This measures average consumer price change, not investment growth, company valuations, current replacement prices or your personal cost of living. Amounts stay in this browser.</p></section>
 <section id="rental-inflation" aria-labelledby="rental-title">
-<h2 id="rental-title">How have rental costs changed in Halifax and Nova Scotia?</h2>
-<p>Choose two months to see the percentage change in two published price indexes. The Halifax measure includes rent and other tenant costs such as insurance. The Nova Scotia measure covers rent alone.</p>
-<div id="rent-controls" class="fields" hidden>
-  <label>Starting month<input type="month" id="rent-from" min="1971-01" max="{{RENT_LATEST}}" value="{{RENT_START}}" required></label>
-  <label>Ending month<input type="month" id="rent-to" min="1971-01" max="{{RENT_LATEST}}" value="{{RENT_LATEST}}" required></label>
+<h2 id="rental-title">Compare rental inflation across Canada</h2>
+<p>Pick two places and a period. <strong>Rent</strong> tracks rent alone for Canada and the provinces. <strong>Rented accommodation</strong> also includes tenant costs such as insurance and covers selected cities. Choose the same measure for a direct comparison.</p>
+<div id="rent-controls" hidden>
+  <div class="actionrow rent-examples"><strong>Try</strong>
+    <button type="button" data-pair="v41692932,v41692890">Vancouver and Toronto</button>
+    <button type="button" data-pair="v41692860,v41691547">Halifax and Nova Scotia</button>
+    <button type="button" data-pair="v41692497,v41691052">BC and Canada · rent alone</button>
+  </div>
+  <div class="fields rent-places">
+    <label>First place and measure<select id="rent-a"></select></label>
+    <label>Compare with<select id="rent-b"></select></label>
+  </div>
+  <div class="fields">
+    <label>Starting month<input type="month" id="rent-from" min="{{RENT_FIRST}}" max="{{RENT_LATEST}}" value="{{RENT_START}}" required></label>
+    <label>Ending month<input type="month" id="rent-to" min="{{RENT_FIRST}}" max="{{RENT_LATEST}}" value="{{RENT_LATEST}}" required></label>
+  </div>
+  <div class="actionrow rent-period"><strong>Through {{RENT_LATEST}}</strong>
+    <button type="button" data-years="1">1 year</button><button type="button" data-years="5">5 years</button>
+    <button type="button" data-years="10">10 years</button><button type="button" id="rent-common">Full shared history</button>
+  </div>
 </div>
 <p id="rent-status" role="status"></p>
-<div class="kpis" id="rent-results" aria-live="polite">
-  <article class="kpi" data-vector="v41692860">
-    <h3>Halifax · Rented accommodation</h3><p class="big">{{V41692860_CHANGE}}</p><p class="fine rent-indexes">{{V41692860_INDEXES}}</p>
-    <a href="{{V41692860_URL}}">Statistics Canada · v41692860</a>
-  </article>
-  <article class="kpi" data-vector="v41691548">
-    <h3>Nova Scotia · Rent</h3><p class="big">{{V41691548_CHANGE}}</p><p class="fine rent-indexes">{{V41691548_INDEXES}}</p>
-    <a href="{{V41691548_URL}}">Statistics Canada · v41691548</a>
-  </article>
+<div class="kpis" id="rent-results" aria-live="polite">{{RENT_CARDS}}</div>
+<div id="rent-visual" hidden>
+  <p id="rent-gap"></p>
+  <p><a id="rent-share" href="#rental-inflation">Link to this rental comparison</a> · <button id="rent-download">Download monthly CSV</button></p>
+  <h3>How the two indexes moved</h3>
+  <p class="fine">Each line starts at 100 in your first month. A value of 125 means prices rose 25% since then. A missing starting index leaves that line blank.</p>
+  <div id="rent-legend" class="legend"></div><div id="rent-chart"></div>
+  <details><summary>Monthly indexes and changes</summary><div class="scroll"><table id="rent-table"></table></div></details>
+  <details class="rent-ranking"><summary id="rent-rank-title"></summary>
+    <p>These places use the first measure you selected. Choose a place to put it in the second comparison slot. Bars show the size of the change. A minus sign marks a decrease.</p>
+    <ol id="rent-rank"></ol>
+  </details>
 </div>
-<p class="fine">Both series use 2002 = 100 and are unadjusted for seasonality. A 10% rise means the category cost 10% more at the end of the period. For a monthly rent in dollars, check local rents or listings. Halifax observations begin in January 1971 and Nova Scotia rent in September 1978.</p>
+<details><summary>Which places and costs are covered?</summary>
+  <p>Statistics Canada reports monthly indexes, with 2002 equal to 100 and no seasonal adjustment. A faster increase does not mean a higher monthly rent. These indexes cannot tell you what a vacant apartment costs or how much a landlord may raise your rent.</p>
+  <p>{{RENT_PLACES}}</p>
+  <p>The territorial capitals have all-items CPI in the dollar calculator above. This table has no separate rental series for them.</p>
+  <p><a href="?rentA=v41692860&amp;rentB=v41691548#rental-inflation">Original Halifax comparison</a> · Halifax rented accommodation alongside Nova Scotia rent alone.</p>
+</details>
 </section>
-<p id="status" role="status" class="meta">Loading the published edition…</p><div id="content" hidden><section aria-label="Comparison controls"><div class="fields"><label>Province or Canada<select id="geo"></select></label><label>Starting month<select id="from"></select></label><label>Ending month<select id="to"></select></label></div></section>
+<p id="status" role="status" class="meta">Loading the published edition…</p><div id="content" hidden><section id="spending" aria-label="Comparison controls"><h2>Build a spending basket</h2><p>Canada, all ten provinces, Whitehorse and Yellowknife have the eight required price indexes and basket weights. Whitehorse and Yellowknife each represent the city only.</p><div class="fields"><label>Basket geography<select id="geo"></select></label><label>Starting month<select id="from"></select></label><label>Ending month<select id="to"></select></label></div></section>
 <section><h2>Your spending mix</h2><p>Enter monthly dollars or relative weights in the same units. The tool normalizes them to shares of your total and holds that starting mix fixed.</p><div id="weights" class="weights"></div><p class="actionrow"><button id="published">Use published weights</button><button id="equal">Equal weights</button><span id="weightnote" class="fine"></span></p></section>
 <section><h2>What changed?</h2><div id="cards" class="kpis" aria-live="polite"></div><p id="summary"></p><div id="legend" class="legend"></div><div id="chart"></div><h3>Contributions to the change</h3><div class="scroll"><table id="parts"></table></div><details><summary>Monthly index history</summary><div class="scroll"><table id="table"></table></div></details><p><button id="download">Download history CSV</button></p></section></div><section class="sources"><h2>Sources and method</h2><p>Monthly index observations are unadjusted for seasonality. Both lines start at 100 in your chosen month. A contribution is a component’s starting share multiplied by its price change. The published all-items CPI uses Statistics Canada’s own basket and linking method. Your entries stay in this browser.</p><div><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401">Monthly CPI table 18-10-0004-01</a> · <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000701">Basket weights table 18-10-0007-01</a></div></section><noscript>Enable JavaScript to use the comparison controls.</noscript></main><footer><p><a href="https://coolcode.ca/report/?tool=inflation-basket" referrerpolicy="no-referrer">Report an issue</a></p></footer>
 </body></html>
