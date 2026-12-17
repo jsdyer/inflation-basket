@@ -4,7 +4,12 @@
 
 <!-- coolcode:guide -->
 Compare rental inflation in 27 places, chart two series, rank places over the same months and download the data. Convert historical dollars using all-items CPI in 30 places, with complete Canadian annual averages from 1914. See how eight spending categories contribute to a personal inflation estimate in Canada, every province, Whitehorse or Yellowknife. Personal amounts stay in your browser.
+Open the Year Book basket from Yesterday’s Groceries to see what $3.15 in 1935 would buy in 2008 dollars. The calculation uses annual Canadian all-items CPI.
 <!-- /coolcode:guide -->
+
+### Receipt links
+
+The historical calculator accepts a Yesterday’s Groceries receipt through a URL fragment. It carries the total in thousandths of a dollar and the years, with no product list. The first year must be a complete Canadian annual average. The second must be a complete year or the latest published month. Invalid transfers display a notice and retain the starting example. Compare the public receipt’s general purchasing power with actual grocery costs in Yesterday’s Groceries. Keep `web/receipt.mjs` and `tests/receipt.test.mjs` coordinated with the sender in Yesterday’s Groceries.
 
 Choose Canada, a province, Whitehorse or Yellowknife and two months from January 2002 onward. The calculator opens with the latest published reference-period basket weights for that geography. Enter your own monthly spending or percentages to customize the eight major components. The published preset bears its basket year and can be applied to historical periods as a hypothetical fixed spending mix. The equal-weight control assigns the same share to every category. Changing region keeps custom inputs. No personal spending is saved or sent to a server.
 

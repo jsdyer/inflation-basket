@@ -1,3 +1,4 @@
+import {readReceipt} from './receipt.mjs';
 import {convertDollars} from './model.mjs';
 const $=id=>document.getElementById(id);
 const currency=value=>new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:2}).format(value);
@@ -22,6 +23,19 @@ async function start(){try{const response=await fetch('./data/dollars.json');if(
  const anchored=location.hash==='#rental-inflation' && rental && Math.abs(rental.getBoundingClientRect().top)<60;
  $('dollar-geo').replaceChildren(...history.regions.map(g=>new Option(g,g)));$('dollar-geo').value='Canada';$('dollar-status').textContent='Canada annual history begins in '+history.coverage.Canada.first_complete_year+'. Source checked '+history.checked_at.slice(0,10)+'. Latest published month: '+history.latest_month.Canada.date+'.';choices();$('dollar-geo').onchange=choices;
  if(anchored)rental.scrollIntoView();
+ if(new URLSearchParams(location.hash.slice(1)).has('receipt')){
+   const receipt=readReceipt(location.hash,history.annual.Canada);
+   if(receipt){
+     $('dollar-amount').value=receipt.amount;
+     $('dollar-from').value=receipt.from;
+     $('dollar-to').value=receipt.to;
+     calculate();
+     $('dollar-status').prepend('Started with a Yesterday’s Groceries receipt. The conversion uses the receipt year’s average CPI. ');
+   }else{
+     $('dollar-status').prepend('This receipt could not be matched. Showing the starting example. ');
+   }
+   $('historical-dollars').scrollIntoView();
+ }
  for(const id of ['dollar-amount','dollar-from','dollar-to'])$(id).addEventListener('input',calculate);
  $('dollar-export').onclick=()=>{const region=$('dollar-geo').value,a=endpoint(region,$('dollar-from').value),b=endpoint(region,$('dollar-to').value),amount=$('dollar-amount').valueAsNumber,r=convertDollars(amount,a.index,b.index);
  const obj={geography:region,amount,from:a,to:b,result:r.amount,cpi_change_percent:r.change,source:history.source,source_checked_at:history.checked_at,method:history.method};const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='historical-dollar-comparison.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};

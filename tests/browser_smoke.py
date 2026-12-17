@@ -30,7 +30,12 @@ def main():
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/#receipt=3150&from=1935&to=2008")
+                expect(page.locator("#dollar-amount")).to_have_value("3.15")
+                expect(page.locator("#dollar-from")).to_have_value("1935")
+                expect(page.locator("#dollar-to")).to_have_value("2008")
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
+                page.reload()
                 page.wait_for_selector("#content:visible")
                 page.locator("#dollar-from option[value='1914']").wait_for(state="attached")
                 page.select_option("#dollar-from","1914")
