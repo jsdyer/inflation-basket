@@ -47,6 +47,13 @@ class Collector(unittest.TestCase):
         self.assertEqual(receipt["key"], "INEGI_API_TOKEN")
         return receipt
 
+    def test_normalize_only_known_wrappers_or_a_wrapped_uuid(self):
+        self.assertEqual(inegi.credential(' Token: "' + MOCK + '"'), MOCK)
+        self.assertEqual(inegi.credential("00000000-0000-\n0000-0000-000000000000"),
+                         "00000000-0000-0000-0000-000000000000")
+        with self.assertRaises(inegi.Issue):
+            inegi.credential(MOCK + " " + MOCK)
+
     def test_valid_series_is_monthly_national_and_allowlisted(self):
         payload = source()
         payload["Header"] = MOCK

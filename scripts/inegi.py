@@ -37,11 +37,25 @@ class NoRedirects(HTTPRedirectHandler):
         raise Issue("upstream", "Unexpected redirect blocked")
 
 
+def credential(raw):
+    # Accept ordinary copy/paste wrappers. Never extract a credential from
+    # arbitrary prose, a URL or multiple independent values.
+    token = re.sub(r"^(?:INEGI_API_TOKEN|API[ _-]?KEY|(?:API )?TOKEN|BEARER)\s*[:=]?\s+",
+                   "", raw.strip(), count=1, flags=re.I).strip()
+    if len(token) > 1 and token[0] in "\"'" and token[0] == token[-1]:
+        token = token[1:-1].strip()
+    if any(c.isspace() for c in token):
+        compact = "".join(token.split())
+        if re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", compact, re.I):
+            token = compact
+        else:
+            raise Issue("invalid", "Use one raw Banco de Indicadores API token")
+    return token
+
+
 def fetch(token):
     if not token:
         raise Issue("missing", "Set the repository secret")
-    if any(c.isspace() for c in token):
-        raise Issue("rejected", "Unexpected whitespace in credential")
     base = "https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR/"
     request = Request(base + ID + "/es/00/false/BIE-BISE/2.0/" + quote(token, safe="") + "?type=json",
                       headers={"Accept": "application/json", "User-Agent": "CoolCode Inflation Basket (https://coolcode.ca/inflation-basket/)"})
@@ -125,7 +139,7 @@ def refresh(web=WEB, now=None):
     target = web / "data/inpc.json"
     previous = json.loads(target.read_text()) if target.exists() else {}
     try:
-        current = edition(fetch(os.environ.get(KEY, "").strip()), at, previous)
+        current = edition(fetch(credential(os.environ.get(KEY, ""))), at, previous)
         save(target, current)
         status, reason = "ok", "Validated monthly levels against the INPC bulletin"
     except Issue as problem:
