@@ -1,0 +1,45 @@
+name: Refresh Mexico INPC
+on:
+  schedule:
+    - cron: '47 12 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-inegi
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Test the INPC collector
+        run: python3 -m unittest discover -s tests -p 'test_inegi.py' -v
+      - name: Verify national monthly INPC
+        env:
+          INEGI_API_TOKEN: ${{ secrets.INEGI_API_TOKEN }}
+        run: python3 scripts/inegi.py
+      - name: Check the offline build
+        run: python3 scripts/build.py
+      - name: Publish the latest check and retain the last verified series on failure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add web/api-health.json
+          if test -f web/data/inpc.json; then git add web/data/inpc.json; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Record INEGI check and verified monthly INPC'
+          gh auth setup-git
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=inegi-updated
+      - name: Fail visibly if INEGI could not be verified
+        run: python3 -c 'import json,sys; sys.exit(json.load(open("web/api-health.json"))[0]["status"]!="ok")'
