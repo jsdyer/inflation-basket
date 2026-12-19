@@ -1,8 +1,8 @@
 [
   {
     "key": "INEGI_API_TOKEN",
-    "status": "rejected",
-    "checkedAt": "2026-12-19T18:16:00Z",
-    "lastSuccessAt": null
+    "status": "ok",
+    "checkedAt": "2026-12-19T18:17:23Z",
+    "lastSuccessAt": "2026-12-19T18:17:23Z"
   }
 ]
