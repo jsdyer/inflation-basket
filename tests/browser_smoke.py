@@ -45,6 +45,10 @@ def main():
                 assert "monthly CPI" in page.locator("#dollar-explanation").inner_text()
                 data=json.loads((ROOT/"web/data/dollars.json").read_text())
                 last=data["latest_month"]["Canada"]["date"]
+                expect(page.locator("#status")).to_contain_text("to " + last)
+                expect(page.locator("#to")).to_have_value(last)
+                expect(page.locator("#rent-to")).to_have_value(last)
+                expect(page.locator("#dollar-explanation")).to_contain_text(last)
                 if last[5:]!="12":
                     assert page.locator("#dollar-to option[value='"+last[:4]+"']").count()==0
                 page.locator("#dollar-amount").fill("-1")

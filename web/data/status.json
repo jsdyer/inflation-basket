@@ -1,9 +1,13 @@
 {
   "start": "2002-01",
-  "end": "2026-10",
-  "count": 34866,
+  "end": "2026-11",
+  "count": 34983,
   "basket_places": 13,
   "rental_series": 38,
   "dollar_places": 30,
-  "retrieved": "2026-12-06"
+  "source_periods": {
+    "18100004": "2026-11",
+    "18100007": "2025"
+  },
+  "retrieved": "2026-12-19"
 }

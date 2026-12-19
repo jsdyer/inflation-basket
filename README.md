@@ -44,6 +44,10 @@ The ranking uses the first selection's measure throughout. Pick a row to compare
 
 ## Refresh and development
 
+The monthly collection is scheduled for the 20th at 08:27 UTC. Statistics Canada may release a new month earlier. When the CoolCode verification map reports a newer edition, use **Actions → Browser tool · Check and publish → Run workflow** on main to refresh early. A code-only push builds the saved edition.
+
+The refresh reads the end reference period from each ZIP’s matching cube metadata. The public status file records each table’s reference period separately in `source_periods`. The CPI month must agree across spending, rental and historical comparisons. Both the refresh and the offline build check every covered month of the spending and rental series, expected annual history, all-items indexes shared by the calculators and the latest weight year. Investigate missing months, changed units, absent categories or a new suppression against the source before adjusting these checks. An older archive cannot replace a newer saved edition through the standard refresh.
+
 The committed edition builds offline. The scheduled workflow downloads the official archives, validates the edition, runs the browser checks, then commits the refreshed snapshot and deploys it. Source retrieval dates are separate from the observation periods. A failed refresh leaves the last published edition available.
 
 Run `python3 scripts/refresh.py` to retrieve current source files, `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests` and `python3 scripts/build.py` to check and build. Preview using `python3 -m http.server --directory dist`. The interactive browser check is `python3 tests/browser_smoke.py` after installing the test-only Playwright dependency and its Chromium browser.

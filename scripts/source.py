@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import csv
 import gzip
 import io
@@ -12,7 +12,20 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLE = 'https://www150.statcan.gc.ca/n1/tbl/csv/{code}-eng.zip'
-def rows(code, url=None, profile=False):
+
+def reference_period(archive, code):
+    """Read the matching cube metadata from this ZIP, never from another request."""
+    with archive.open(code + '_MetaData.csv') as f:
+        row = next(csv.DictReader(io.TextIOWrapper(f, encoding='utf-8-sig')))
+    frequency = {'18100004': 'Monthly', '18100007': 'Occasional'}[code]
+    end = date.fromisoformat(row['End Reference Period'])
+    if (row['Product Id'] != code or row['Frequency'] != frequency or end.day != 1
+            or (code == '18100007' and end.month != 1)):
+        raise ValueError(f'Unexpected source metadata for {code}')
+    return end.isoformat()[:7 if code == '18100004' else 4]
+
+
+def rows(code, url=None, profile=False, periods=None):
     url = url or TABLE.format(code=code)
     # A local copy is useful when validating a new table layout.
     if len(sys.argv) == 3 and sys.argv[1] == '--source-dir':
@@ -28,6 +41,8 @@ def rows(code, url=None, profile=False):
                     raise
                 sleep(2 ** attempt)
     with ZipFile(source) as archive:
+        if periods is not None:
+            periods[code] = reference_period(archive, code)
         name = next(n for n in archive.namelist() if n.endswith('_data.csv')) if profile else code + '.csv'
         with archive.open(name) as data, io.TextIOWrapper(data, encoding='utf-8-sig', errors='strict' if not profile else 'replace') as text:
             yield from csv.reader(text)

@@ -7868,182 +7868,182 @@
   },
   "latest_month": {
     "Canada": {
-      "date": "2026-10",
-      "index": 170.4,
+      "date": "2026-11",
+      "index": 169.3,
       "status": "",
       "vector": "v41690973"
     },
     "Alberta": {
-      "date": "2026-10",
-      "index": 179.0,
+      "date": "2026-11",
+      "index": 178.0,
       "status": "",
       "vector": "v41692327"
     },
     "British Columbia": {
-      "date": "2026-10",
-      "index": 163.4,
+      "date": "2026-11",
+      "index": 162.4,
       "status": "",
       "vector": "v41692462"
     },
     "Manitoba": {
-      "date": "2026-10",
-      "index": 173.2,
+      "date": "2026-11",
+      "index": 171.8,
       "status": "",
       "vector": "v41692055"
     },
     "New Brunswick": {
-      "date": "2026-10",
-      "index": 173.0,
+      "date": "2026-11",
+      "index": 171.6,
       "status": "",
       "vector": "v41691648"
     },
     "Newfoundland and Labrador": {
-      "date": "2026-10",
-      "index": 173.3,
+      "date": "2026-11",
+      "index": 171.7,
       "status": "",
       "vector": "v41691244"
     },
     "Nova Scotia": {
-      "date": "2026-10",
-      "index": 178.8,
+      "date": "2026-11",
+      "index": 177.0,
       "status": "",
       "vector": "v41691513"
     },
     "Ontario": {
-      "date": "2026-10",
-      "index": 170.6,
+      "date": "2026-11",
+      "index": 169.7,
       "status": "",
       "vector": "v41691919"
     },
     "Prince Edward Island": {
-      "date": "2026-10",
-      "index": 176.6,
+      "date": "2026-11",
+      "index": 174.9,
       "status": "",
       "vector": "v41691379"
     },
     "Quebec": {
-      "date": "2026-10",
-      "index": 168.4,
+      "date": "2026-11",
+      "index": 167.2,
       "status": "",
       "vector": "v41691783"
     },
     "Saskatchewan": {
-      "date": "2026-10",
-      "index": 173.0,
+      "date": "2026-11",
+      "index": 171.2,
       "status": "",
       "vector": "v41692191"
     },
     "Calgary, Alberta": {
-      "date": "2026-10",
-      "index": 182.1,
+      "date": "2026-11",
+      "index": 181.2,
       "status": "",
       "vector": "v41692924"
     },
     "Charlottetown and Summerside, Prince Edward Island": {
-      "date": "2026-10",
-      "index": 177.4,
+      "date": "2026-11",
+      "index": 175.9,
       "status": "",
       "vector": "v41692852"
     },
     "Edmonton, Alberta": {
-      "date": "2026-10",
-      "index": 177.1,
+      "date": "2026-11",
+      "index": 176.1,
       "status": "",
       "vector": "v41692918"
     },
     "Halifax, Nova Scotia": {
-      "date": "2026-10",
-      "index": 177.4,
+      "date": "2026-11",
+      "index": 175.7,
       "status": "",
       "vector": "v41692858"
     },
     "Iqaluit, Nunavut": {
-      "date": "2026-10",
-      "index": 149.7,
+      "date": "2026-11",
+      "index": 150.6,
       "status": "",
       "vector": "v41713432"
     },
     "Montréal, Quebec": {
-      "date": "2026-10",
-      "index": 171.6,
+      "date": "2026-11",
+      "index": 170.3,
       "status": "",
       "vector": "v41692876"
     },
     "Ottawa-Gatineau, Ontario part, Ontario/Quebec": {
-      "date": "2026-10",
-      "index": 172.5,
+      "date": "2026-11",
+      "index": 171.6,
       "status": "",
       "vector": "v41692882"
     },
     "Québec, Quebec": {
-      "date": "2026-10",
-      "index": 166.5,
+      "date": "2026-11",
+      "index": 165.4,
       "status": "",
       "vector": "v41692870"
     },
     "Regina, Saskatchewan": {
-      "date": "2026-10",
-      "index": 174.4,
+      "date": "2026-11",
+      "index": 172.4,
       "status": "",
       "vector": "v41692906"
     },
     "Saint John, New Brunswick": {
-      "date": "2026-10",
-      "index": 172.9,
+      "date": "2026-11",
+      "index": 171.9,
       "status": "",
       "vector": "v41692864"
     },
     "Saskatoon, Saskatchewan": {
-      "date": "2026-10",
-      "index": 174.5,
+      "date": "2026-11",
+      "index": 173.0,
       "status": "",
       "vector": "v41692912"
     },
     "St. John's, Newfoundland and Labrador": {
-      "date": "2026-10",
-      "index": 172.6,
+      "date": "2026-11",
+      "index": 170.9,
       "status": "",
       "vector": "v41692846"
     },
     "Thunder Bay, Ontario": {
-      "date": "2026-10",
-      "index": 159.7,
+      "date": "2026-11",
+      "index": 158.8,
       "status": "",
       "vector": "v41692894"
     },
     "Toronto, Ontario": {
-      "date": "2026-10",
-      "index": 171.9,
+      "date": "2026-11",
+      "index": 171.2,
       "status": "",
       "vector": "v41692888"
     },
     "Vancouver, British Columbia": {
-      "date": "2026-10",
-      "index": 166.4,
+      "date": "2026-11",
+      "index": 165.4,
       "status": "",
       "vector": "v41692930"
     },
     "Victoria, British Columbia": {
-      "date": "2026-10",
-      "index": 161.0,
+      "date": "2026-11",
+      "index": 160.1,
       "status": "",
       "vector": "v41692936"
     },
     "Whitehorse, Yukon": {
-      "date": "2026-10",
-      "index": 172.9,
+      "date": "2026-11",
+      "index": 173.0,
       "status": "",
       "vector": "v41692598"
     },
     "Winnipeg, Manitoba": {
-      "date": "2026-10",
-      "index": 172.8,
+      "date": "2026-11",
+      "index": 171.6,
       "status": "",
       "vector": "v41692900"
     },
     "Yellowknife, Northwest Territories": {
-      "date": "2026-10",
-      "index": 171.2,
+      "date": "2026-11",
+      "index": 171.5,
       "status": "",
       "vector": "v41692722"
     }
@@ -8051,214 +8051,214 @@
   "coverage": {
     "Canada": {
       "first_month": "1914-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1914",
       "last_complete_year": "2025",
       "complete_years": 112
     },
     "Alberta": {
       "first_month": "1978-09",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1979",
       "last_complete_year": "2025",
       "complete_years": 47
     },
     "British Columbia": {
       "first_month": "1978-09",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1979",
       "last_complete_year": "2025",
       "complete_years": 47
     },
     "Manitoba": {
       "first_month": "1978-09",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1979",
       "last_complete_year": "2025",
       "complete_years": 47
     },
     "New Brunswick": {
       "first_month": "1978-09",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1979",
       "last_complete_year": "2025",
       "complete_years": 47
     },
     "Newfoundland and Labrador": {
       "first_month": "1978-09",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1979",
       "last_complete_year": "2025",
       "complete_years": 47
     },
     "Nova Scotia": {
       "first_month": "1978-09",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1979",
       "last_complete_year": "2025",
       "complete_years": 47
     },
     "Ontario": {
       "first_month": "1978-09",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1979",
       "last_complete_year": "2025",
       "complete_years": 47
     },
     "Prince Edward Island": {
       "first_month": "1978-09",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1979",
       "last_complete_year": "2025",
       "complete_years": 47
     },
     "Quebec": {
       "first_month": "1978-09",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1979",
       "last_complete_year": "2025",
       "complete_years": 47
     },
     "Saskatchewan": {
       "first_month": "1978-09",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1979",
       "last_complete_year": "2025",
       "complete_years": 47
     },
     "Calgary, Alberta": {
       "first_month": "1971-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1971",
       "last_complete_year": "2025",
       "complete_years": 55
     },
     "Charlottetown and Summerside, Prince Edward Island": {
       "first_month": "1974-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1974",
       "last_complete_year": "2025",
       "complete_years": 52
     },
     "Edmonton, Alberta": {
       "first_month": "1971-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1971",
       "last_complete_year": "2025",
       "complete_years": 55
     },
     "Halifax, Nova Scotia": {
       "first_month": "1971-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1971",
       "last_complete_year": "2025",
       "complete_years": 55
     },
     "Iqaluit, Nunavut": {
       "first_month": "2002-12",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "2003",
       "last_complete_year": "2025",
       "complete_years": 23
     },
     "Montréal, Quebec": {
       "first_month": "1971-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1971",
       "last_complete_year": "2025",
       "complete_years": 55
     },
     "Ottawa-Gatineau, Ontario part, Ontario/Quebec": {
       "first_month": "1971-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1971",
       "last_complete_year": "2025",
       "complete_years": 55
     },
     "Québec, Quebec": {
       "first_month": "1971-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1971",
       "last_complete_year": "2025",
       "complete_years": 55
     },
     "Regina, Saskatchewan": {
       "first_month": "1971-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1971",
       "last_complete_year": "2025",
       "complete_years": 55
     },
     "Saint John, New Brunswick": {
       "first_month": "1971-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1971",
       "last_complete_year": "2025",
       "complete_years": 55
     },
     "Saskatoon, Saskatchewan": {
       "first_month": "1971-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1971",
       "last_complete_year": "2025",
       "complete_years": 55
     },
     "St. John's, Newfoundland and Labrador": {
       "first_month": "1971-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1971",
       "last_complete_year": "2025",
       "complete_years": 55
     },
     "Thunder Bay, Ontario": {
       "first_month": "1971-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1971",
       "last_complete_year": "2025",
       "complete_years": 55
     },
     "Toronto, Ontario": {
       "first_month": "1971-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1971",
       "last_complete_year": "2025",
       "complete_years": 55
     },
     "Vancouver, British Columbia": {
       "first_month": "1971-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1971",
       "last_complete_year": "2025",
       "complete_years": 55
     },
     "Victoria, British Columbia": {
       "first_month": "1984-12",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1985",
       "last_complete_year": "2025",
       "complete_years": 41
     },
     "Whitehorse, Yukon": {
       "first_month": "1982-03",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1983",
       "last_complete_year": "2025",
       "complete_years": 43
     },
     "Winnipeg, Manitoba": {
       "first_month": "1971-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1971",
       "last_complete_year": "2025",
       "complete_years": 55
     },
     "Yellowknife, Northwest Territories": {
       "first_month": "1982-03",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "first_complete_year": "1983",
       "last_complete_year": "2025",
       "complete_years": 43
     }
   },
-  "checked_at": "2026-12-06T01:00:49.527307Z"
+  "checked_at": "2026-12-19T03:19:53.711207Z"
 }

@@ -9,6 +9,7 @@ import tempfile
 from urllib.parse import urlsplit
 
 from rent import render_example
+from edition import validate_edition
 from search_metadata import add_search_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +60,8 @@ def build(root=ROOT):
         edition = gzip.decompress(archive.read_bytes())
         (archive.parent / 'edition.json').write_bytes(edition)
         snapshot = json.loads(edition)
+        validate_edition(snapshot, json.loads((archive.parent / 'dollars.json').read_text()),
+                         json.loads((archive.parent / 'status.json').read_text()))
         archive.unlink()
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
