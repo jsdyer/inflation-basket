@@ -34,6 +34,23 @@ class BuildTests(unittest.TestCase):
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
+    def test_comparison_takes_only_shared_months_and_matches_last_good_check(self):
+        status = self.root / "web/api-health.json"
+        receipt, = json.loads(status.read_text())
+        receipt["status"] = "rejected"
+        status.write_text(json.dumps([receipt]))
+        build(self.root)
+        result = json.loads((self.root / "dist/mexico/shared.json").read_text())
+        self.assertEqual(result["check"]["status"], "rejected")
+        self.assertEqual(result["mxRetrieved"], receipt["lastSuccessAt"])
+        self.assertEqual(result["rows"][-1][0], min(result["mxThrough"], result["caThrough"]))
+        self.assertEqual(result["rows"][0][0], "2002-01")
+        self.assertIn(["2026-11", 169.3, 148.176], result["rows"])
+        receipt["lastSuccessAt"] = None
+        status.write_text(json.dumps([receipt]))
+        with self.assertRaisesRegex(ValueError, "Unmatched INEGI"):
+            build(self.root)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

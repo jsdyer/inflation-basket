@@ -1,7 +1,7 @@
 {
   "id": "inflation-basket",
   "title": "Inflation Basket",
-  "description": "Compare rental inflation across Canada, convert historical dollars by province or city, and see how your spending mix changes your inflation rate.",
+  "description": "Compare inflation in Canada and Mexico, explore Canadian rental prices, convert historical dollars and see how your spending mix changes your inflation rate.",
   "category": "money",
   "tags": [
     "inflation",
@@ -20,7 +20,10 @@
     "Montréal",
     "Whitehorse",
     "Yellowknife",
-    "Iqaluit"
+    "Iqaluit",
+    "Mexico",
+    "INPC",
+    "INEGI"
   ],
   "icon": "shopping-basket",
   "url": "/inflation-basket/",
@@ -29,7 +32,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Statistics Canada supplies monthly CPI for 30 places, rental indexes for 27 places and eight-category basket weights for 13 places.",
+    "detail": "Statistics Canada supplies CPI for 30 places, rental indexes for 27 and basket weights for 13. INEGI supplies monthly national CPI for Mexico.",
     "cadence": "Monthly",
     "probes": [
       {
@@ -54,6 +57,13 @@
           "end"
         ],
         "label": "Coverage"
+      },
+      {
+        "url": "https://coolcode.ca/inflation-basket/data/inpc.json",
+        "path": [
+          "checkedAt"
+        ],
+        "label": "INEGI retrieved"
       }
     ]
   }

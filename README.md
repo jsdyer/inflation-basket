@@ -5,6 +5,7 @@
 <!-- coolcode:guide -->
 Compare rental inflation in 27 places, chart two series, rank places over the same months and download the data. Convert historical dollars using all-items CPI in 30 places, with complete Canadian annual averages from 1914. See how eight spending categories contribute to a personal inflation estimate in Canada, every province, Whitehorse or Yellowknife. Personal amounts stay in your browser.
 Open the Year Book basket from Yesterday’s Groceries to see what $3.15 in 1935 would buy in 2008 dollars. The calculation uses annual Canadian all-items CPI.
+Compare national inflation in Canada and Mexico from January 2002, plot both indexes from 100 and download the monthly values.
 <!-- /coolcode:guide -->
 
 ### Receipt links
@@ -17,6 +18,18 @@ The custom index starts at 100. For each subsequent month it sums the eight rati
 
 [Statistics Canada monthly CPI, table 18-10-0004-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401) · [Basket weights, table 18-10-0007-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000701) · [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence).
 
+
+## Canada and Mexico
+
+[Compare a year ending in November 2026](https://coolcode.ca/inflation-basket/mexico/?from=2025-11&to=2026-11). The page opens with the latest 12-month change available for both countries when no dates are specified. Explore any two common months from January 2002, chart the full period, download the series or share just the two selected dates. Changes run in your browser. Opening a comparison link sends those dates in the URL.
+
+Statistics Canada supplies national all-items CPI from table 18-10-0004-01, 2002 = 100. Fuente: INEGI, [Índice Nacional de Precios al Consumidor](https://www.inegi.org.mx/temas/inpc/), national general index 910392, second half of July 2018 = 100. [INEGI indicator API](https://www.inegi.org.mx/servicios/api-indicadores/) · [INEGI terms of use](https://www.inegi.org.mx/inegi/terminos.html).
+
+CoolCode divides each country's monthly index by its own starting value and multiplies by 100. Subtracting 100 gives the cumulative percentage change. The gap subtracts Canada's unrounded change from Mexico's. The two countries use different baskets and update their weights. These results cannot compare living costs across countries or convert currencies. The calculations are CoolCode's own.
+
+[Refresh Mexico INPC](.github/workflows/inegi.yml) checks for monthly observations on Tuesdays at 12:47 UTC and by manual dispatch on main. Only the collector step receives the repository secret `INEGI_API_TOKEN`. It requests the full national series from BIE-BISE and retains the January 2002 onward portion. It rejects gaps, duplicates, invalid levels, regressions and stale editions. The September through November 2026 levels are anchored to the [national index table](https://www.inegi.org.mx/app/indicesdeprecios/Estructura.aspx?ST=INPC+Nacional+%28mensual%29&T=%C3%8Dndices+de+Precios+al+Consumidor&idEstructura=112001700030) and [9 December 2026 bulletin](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf). Review a new index base or a historical revision against the source before changing the checks.
+
+A failed check retains the validated series, publishes a dated warning and a small [health receipt](https://coolcode.ca/inflation-basket/api-health.json), then marks the workflow failed. The page also warns after eight days without a check. Either country's update rebuilds the shared window offline. INEGI refreshes dispatch the existing Pages checks without refreshing Canadian tables.
 
 ## Historical-dollar calculator
 

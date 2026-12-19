@@ -119,6 +119,38 @@ def main():
                 assert case_page.locator('link[rel="canonical"]').get_attribute('href') == 'https://coolcode.ca/inflation-basket/1970-dollars.html'
                 assert case_page.locator('h1').inner_text() in case_page.title()
                 assert case_page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                # Compare matching national periods and verify the published INPC bulletin.
+                page.locator('a[href="./mexico/"]').click()
+                page.wait_for_selector('#mx-rate:visible')
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://coolcode.ca/inflation-basket/mexico/'
+                page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/mexico/?from=2025-11&to=2026-11')
+                expect(page.locator('#mx-rate')).to_have_text('+3.88%')
+                expect(page.locator('#ca-rate')).to_have_text('+2.36%')
+                expect(page.locator('#history tbody tr')).to_have_count(13)
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.screenshot(path=str(screenshots / 'mexico-mobile.png'), full_page=True)
+                page.select_option('#from', '2026-10')
+                expect(page.locator('#mx-rate')).to_have_text('+0.78%')
+                assert page.locator('#share').get_attribute('href') == '?from=2026-10&to=2026-11'
+                with page.expect_download() as download:
+                    page.click('#download')
+                csv_data = download.value.path().read_text()
+                assert '148.176' in csv_data and 'INEGI' in csv_data and len(csv_data.splitlines()) == 3
+                page.select_option('#to', '2026-09')
+                expect(page.locator('#results')).to_be_hidden()
+                expect(page.locator('#status')).to_contain_text('ending month')
+                page.set_viewport_size({"width": 1280, "height": 850})
+                page.locator('[data-years="5"]').click()
+                expect(page.locator('#history tbody tr')).to_have_count(61)
+                page.screenshot(path=str(screenshots / 'mexico-desktop.png'), full_page=True)
+                assert not errors, errors
+                failed_check = json.loads((ROOT / "dist/mexico/shared.json").read_text())
+                failed_check["check"]["status"] = "rejected"
+                page.route("**/mexico/shared.json", lambda route: route.fulfill(json=failed_check))
+                page.reload()
+                expect(page.locator("#warning")).to_contain_text("latest INEGI check failed")
+                expect(page.locator("#mx-rate")).to_have_text("+3.88%")
+                assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, published values, filters and mobile layout")
         finally:

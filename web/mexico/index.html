@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Canada and Mexico inflation comparison · Inflation Basket · CoolCode</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="icon" href="../basket.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./compare.css">
+  <script type="module" src="./app.mjs"></script>
+  <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body data-tool-id="inflation-basket">
+  <a class="skip" href="#main">Skip to comparison</a>
+  <header>
+    <nav><a href="../">← Inflation Basket</a><a href="https://coolcode.ca/">CoolCode</a></nav>
+    <div class="heading">
+      <p class="eyebrow"><img src="../basket.svg" width="38" height="38" alt="">Inflation Basket</p>
+      <h1>Canada and Mexico inflation comparison</h1>
+      <p>How fast did consumer prices change in each country? Pick the same two months and follow both national indexes from a starting point of 100.</p>
+      <p class="fine" data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
+    </div>
+  </header>
+  <main id="main">
+    <section aria-labelledby="period">
+      <h2 id="period">Choose a period</h2>
+      <p id="coverage" class="fine"></p>
+      <p id="warning" role="status"></p>
+      <p id="status" role="status">Loading both national series…</p>
+      <div id="content" hidden>
+        <div class="fields">
+          <label>Starting month<select id="from"></select></label>
+          <label>Ending month<select id="to"></select></label>
+        </div>
+        <div class="actionrow shortcuts">
+          <strong>Latest</strong>
+          <button type="button" data-years="1">1 year</button>
+          <button type="button" data-years="5">5 years</button>
+          <button type="button" data-years="10">10 years</button>
+          <button type="button" data-years="0">Full history</button>
+        </div>
+        <div id="results">
+          <div aria-live="polite" aria-atomic="true">
+            <h2 id="window"></h2>
+            <div class="kpis">
+              <article class="kpi"><h3>Canada</h3><p class="big" id="ca-rate"></p><p id="ca-range"></p></article>
+              <article class="kpi"><h3>Mexico</h3><p class="big" id="mx-rate"></p><p id="mx-range"></p></article>
+              <article class="kpi"><h3>Mexico minus Canada</h3><p class="big" id="gap"></p><p>Percentage points</p></article>
+            </div>
+          </div>
+          <p>These percentages cover the entire period. A positive gap means prices rose faster, or fell more slowly, in Mexico.</p>
+          <h3>Price indexes from a common starting point</h3>
+          <div id="legend" class="legend"></div>
+          <div id="chart"></div>
+          <div class="actionrow">
+            <button id="download" type="button">Download monthly CSV</button>
+            <a id="share">Link to this comparison</a>
+          </div>
+          <details>
+            <summary>Monthly history table</summary>
+            <div class="scroll" tabindex="0" role="region" aria-label="Monthly indexes">
+              <table id="history" aria-label="Published and rebased national indexes"></table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="method">
+      <h2 id="method">Reading the comparison</h2>
+      <p>Each country measures a different basket of goods and services. The lines show how much prices changed within each country. They cannot tell you which country costs more to live in or convert dollars to pesos.</p>
+      <p>CoolCode divides each monthly all-items index by its starting value and multiplies by 100. Subtract 100 from the final reading to get the total percentage change. The gap uses both unrounded changes. Months appear only when both sources have published them.</p>
+      <ul>
+        <li><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401">Statistics Canada, table 18-10-0004-01</a>. National all-items CPI, 2002 = 100. <span id="ca-source"></span> <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>.</li>
+        <li><span lang="es">Fuente: INEGI, <a href="https://www.inegi.org.mx/temas/inpc/">Índice Nacional de Precios al Consumidor</a></span>. Monthly general INPC, second half of July 2018 = 100. <a href="https://www.inegi.org.mx/servicios/api-indicadores/">Indicator 910392</a>. <span id="mx-source"></span> <a href="https://www.inegi.org.mx/inegi/terminos.html">INEGI terms</a>.</li>
+      </ul>
+      <p>CoolCode calculated the comparison independently. Both national baskets and their weights can change over time.</p>
+      <p class="fine">Changing months runs in this browser. Following a comparison link sends the selected dates in the URL. <a href="https://github.com/jsdyer/inflation-basket">Code and data checks</a></p>
+    </section>
+  </main>
+</body>
+</html>

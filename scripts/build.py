@@ -8,6 +8,7 @@ import shutil
 import tempfile
 from urllib.parse import urlsplit
 
+from comparison import build_comparison
 from rent import render_example
 from edition import validate_edition
 from search_metadata import add_search_metadata
@@ -62,6 +63,7 @@ def build(root=ROOT):
         snapshot = json.loads(edition)
         validate_edition(snapshot, json.loads((archive.parent / 'dollars.json').read_text()),
                          json.loads((archive.parent / 'status.json').read_text()))
+        build_comparison(stage, snapshot, tool)
         archive.unlink()
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
