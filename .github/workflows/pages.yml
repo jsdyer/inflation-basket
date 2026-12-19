@@ -18,6 +18,7 @@ jobs:
       contents: write
     outputs:
       publish: ${{ steps.identity.outputs.publish }}
+      revision: ${{ steps.source.outputs.revision }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -65,6 +66,9 @@ jobs:
             git commit -m 'Refresh published statistics'
             git push origin HEAD:main
           fi
+      - name: Identify the tested revision after any scheduled data commit
+        id: source
+        run: echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Save browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -93,11 +97,27 @@ jobs:
       group: github-pages
       cancel-in-progress: false
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
     steps:
+      - name: Skip an older build that finished after a more recent provider check
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILT_REVISION: ${{ needs.build.outputs.revision }}
+        run: |
+          set -euo pipefail
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          [[ "$latest" =~ ^[0-9a-f]{40}$ && "$BUILT_REVISION" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          if [[ "$latest" == "$BUILT_REVISION" ]]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::A newer commit has superseded this build."
+          fi
       - uses: actions/deploy-pages@v5
+        if: steps.current.outputs.deploy == 'true'
         id: publish
